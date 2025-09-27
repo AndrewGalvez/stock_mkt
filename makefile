@@ -84,6 +84,7 @@ wasm: clean-wasm
 		-s USE_GLFW=3 -s USE_WEBGL2=1 \
 		-s ALLOW_MEMORY_GROWTH=1 \
 		-s ASYNCIFY=1 \
+		--preload-file wasm_shaders@shaders \
 		-o index.html
 
 	cp index_template.html index.html

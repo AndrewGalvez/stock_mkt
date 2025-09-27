@@ -44,3 +44,16 @@ inline int dist(Vector2 a, Vector2 b) {
 
   return (c * c + d * d);
 }
+
+inline void grain(Shader *grainShader) {
+  int timeLoc = GetShaderLocation(*grainShader, "time");
+  int resLoc = GetShaderLocation(*grainShader, "resolution");
+
+  float time = floor(GetTime() * 9);
+  Vector2 res = {320, 240};
+
+  SetShaderValue(*grainShader, timeLoc, &time, SHADER_UNIFORM_FLOAT);
+  SetShaderValue(*grainShader, resLoc, &res, SHADER_UNIFORM_VEC2);
+
+  BeginShaderMode(*grainShader);
+}
